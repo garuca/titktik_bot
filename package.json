@@ -1,0 +1,15 @@
+{
+  "name": "tiktok-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "openai": "^4.0.0",
+    "playwright": "^1.54.2",
+    "tiktok-live-connector": "^1.0.0"
+  }
+}
