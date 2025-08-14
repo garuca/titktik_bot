@@ -2,14 +2,20 @@
   "name": "tiktok-bot",
   "version": "1.0.0",
   "type": "module",
-  "main": "bot.js",
+  "main": "back.js",
   "scripts": {
-    "start": "node bot.js"
+    "start": "node back.js"
   },
   "dependencies": {
     "dotenv": "^16.0.0",
+    "express": "^5.1.0",
     "openai": "^4.0.0",
     "playwright": "^1.54.2",
-    "tiktok-live-connector": "^1.0.0"
-  }
+    "tiktok-live-connector": "^2.0.7-alpha2",
+    "ws": "^8.18.3"
+  },
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

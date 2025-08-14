@@ -70,8 +70,15 @@
 import { WebcastPushConnection } from 'tiktok-live-connector';
 import fs from 'fs';
 
-const tiktokUsername = 'garuca.dev';
-const tiktokLive = new WebcastPushConnection(tiktokUsername, { enableExtendedGiftInfo: true });
+const sessionId = 'c758ba29f64748dd2887ca6f76097c3f';
+const tiktokUsername = 'prjardelcavalcante';
+const ttTargetIdc = 'h4URyD3899ERZP6IFaGIeI3qF_IfzEmDUD67Koa5F5qAt2HMkwo4vZIr1r_n9-3YCr7Yx4PRfHEwlJYpVmCerk0RhQ1_Ak35oilLTGqDLN6ZO8P8BS2Qaj7EF3aNoFHs9oAYbKWDxu3vsqyjXvG_zMh4KdFhn0qaDIbfsnDL1gnDGVoD1vryWk-clvSae3O3uVCyn_KRFzvID8bhUQF0d0SGFHDKZw_sWCcC-CBGCs8sFAzVY2TzfvE_OmG-n42GjXHW9OrULgUQF6ejs51H-8z0XW7lUn_VwsjEu4L6iGzKY4VUSUlYbBwVhoyRmSOxfrW8l8VWDEyY0wlfwGOUIMX3hABLOF5oAIlbFKLNs1N17SRnM9iYoRfE0ZUjd5wH0UN21DrEM4flO4Gyp9w7LVqQZufUwGBRrNBH8jvaemLxa3L_1GAaAUDvTwoPHuzBJHLwi2T5BkVD7lWGNNf6lBDoKiwkBq_vOJgikq-vGhMA9EeEVtpTktLdzl1GRbOA'; // <-- adicionado
+
+const tiktokLive = new WebcastPushConnection(tiktokUsername, { 
+    enableExtendedGiftInfo: true,
+    sessionId,
+    ttTargetIdc // <-- necessário para não dar erro
+});
 const logFile = 'comentarios.csv';
 
 // Criar o cabeçalho do CSV se não existir
@@ -93,14 +100,16 @@ tiktokLive.connect().then(state => {
 }).catch(err => {
     console.error('❌ Erro ao conectar:', err);
 });
-
+tiktokLive.on(WebcastEvent.GIFT, data => {
+    console.log(`${data.user.uniqueId} (userId:${data.user.userId}) sends ${data.giftId}`);
+});
 // Evento: Novo comentário
 tiktokLive.on('chat', (data) => {
     const usuario = data.uniqueId;
     const nickname = data.nickname;
     const pergunta = data.comment;
     const dataHora = new Date().toISOString(); // Formato ISO (YYYY-MM-DD HH:mm:ss)
-
+    const profilePictureUrl = data.profilePictureUrl;
     console.log(`${dataHora} - ${nickname} (@${usuario}) comentou: ${pergunta}`);
 
     // Salvar no CSV
